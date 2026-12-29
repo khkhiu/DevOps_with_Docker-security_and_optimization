@@ -6,12 +6,12 @@ WORKDIR /usr/src/app
 COPY code/example-frontend .
 
 #install curl
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
 RUN apt-get update && apt-get install -y curl && \
     #install node
-    curl -sL https://deb.nodesource.com/setup_16.x | bash && apt install -y nodejs && node -v && npm -v && npm install npm run build && npm install -g serve  && \
+    curl -sL https://deb.nodesource.com/setup_16.x | bash && apt install -y nodejs && node -v && npm -v && npm install && npm run build && npm install -g serve  && \
     useradd -m appuser
 
-ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 EXPOSE 5001
 
